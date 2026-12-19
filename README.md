@@ -109,17 +109,32 @@ The API tests start an in-memory MongoDB (it downloads a MongoDB binary the firs
 
 ## Screenshots
 
-<!-- TODO: add 2-3 screenshots of your running app (login, dashboard, add form) -->
+![Login](screenshots/login.png)
+![Dashboard](screenshots/dashboard.png)
+![Add application form](screenshots/add-form.png)
+![Tests passing](screenshots/tests.png)
 
 ## AI development experience (Code0)
 
-<!-- TODO: fill this in yourself AFTER using the Code0 VS Code extension.
-Describe 3-5 real tasks. For each one write:
-  1. What you asked Code0 to do
-  2. How it helped
-  3. What you checked yourself (ran it, read the code, tested edge cases)
-  4. The final result
-Only write what actually happened. -->
+I used the Code0 VS Code extension (in "asks first" mode, so nothing changed until I approved a plan) for three tasks.
+
+### 1. Explaining the stats aggregation
+- **Asked:** to explain the `stats` function in `applicationController.js`, including `$match` and `$group`.
+- **Result:** my first attempt only got a generic answer, because the folder was not a Git repository yet. I ran `git init` and committed the project, then asked again. Code0 correctly described the pipeline: `$match` scopes the data to the logged-in user, `$group` counts applications per status, and the counts are turned into dashboard metrics.
+- **Verified:** I compared each step with the code in `applicationController.js`.
+- **Outcome:** I understood why the user id is converted to an ObjectId (aggregation does not cast strings automatically).
+
+### 2. Adding a test for login with an unknown email
+- **Asked:** for a test in `api.test.js` that logs in with an email that has no account and expects 401.
+- **Result:** Code0 proposed a plan and, after I approved it, added the test and ran it.
+- **Verified:** I ran the full suite myself (`npm test`): 19 tests pass.
+- **Outcome:** kept as written.
+
+### 3. Adding a "Clear filters" button
+- **Asked:** for a button next to the search box that resets search, stage filter and sort, and shows only when a filter is active.
+- **Result:** Code0 made a plan, I approved it, and it edited `Dashboard.jsx`. The build passed, but its own UI check was skipped.
+- **Verified:** I tested the button in the browser: it is hidden by default, appears when I search, filter or change the sort, and resets everything when clicked. I also re-ran the backend tests.
+- **Outcome:** merged into `main`.
 
 ## Known limitations
 
