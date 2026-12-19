@@ -76,6 +76,11 @@ export default function Dashboard({ user, onLogout }) {
 
   const setFilter = (patch) => setFilters((f) => ({ ...f, ...patch, page: 1 }));
   const filtered = Boolean(filters.q || filters.status);
+  const filtersActive = Boolean(search || filters.q || filters.status || filters.sort !== '-updatedAt');
+  const clearFilters = () => {
+    setSearch('');
+    setFilters({ q: '', status: '', sort: '-updatedAt', page: 1 });
+  };
 
   return (
     <div className="shell">
@@ -107,6 +112,7 @@ export default function Dashboard({ user, onLogout }) {
               onChange={(e) => setSearch(e.target.value)}
               aria-label="Search applications"
             />
+            {filtersActive && <button className="btn" onClick={clearFilters}>Clear filters</button>}
             <select value={filters.sort} onChange={(e) => setFilter({ sort: e.target.value })} aria-label="Sort by">
               {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
             </select>
