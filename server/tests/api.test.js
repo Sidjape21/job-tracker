@@ -45,6 +45,13 @@ describe('auth', () => {
     expect(res.status).toBe(400);
   });
 
+  test('rejects login for an unknown email', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'missing@example.com', password: 'password123' });
+    expect(res.status).toBe(401);
+  });
+
   test('login works and wrong password fails', async () => {
     const ok = await request(app).post('/api/auth/login').send({ email: 'a@example.com', password: 'password123' });
     expect(ok.status).toBe(200);
